@@ -1,0 +1,6 @@
+{
+  "name": "虫鸣图鉴",
+  "description": "自然博物昆虫识别与宝可梦风格收藏卡牌图鉴小程序，支持拍照取景识别、4步铸卡动画、3D地球地区分布图鉴及成就勋章系统。",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

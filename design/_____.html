@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>虫鸣图鉴 — 我的与成就</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a17e798729df6c8f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#005A31',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A7444',
+        'light-on-primary-container': '#A0F7BB',
+        'light-secondary': '#7E5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDC25F',
+        'light-on-secondary-container': '#744F00',
+        'light-tertiary': '#675E3E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B7AB85',
+        'light-on-tertiary-container': '#473F22',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FBF3',
+        'light-on-background': '#181D19',
+        'light-surface': '#F7FBF3',
+        'light-surface-dim': '#D7DBD4',
+        'light-surface-bright': '#F7FBF3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5EE',
+        'light-surface-container': '#EBEFE8',
+        'light-surface-container-high': '#E5E9E2',
+        'light-surface-container-highest': '#DFE4DD',
+        'light-on-surface': '#181D19',
+        'light-surface-variant': '#DAE5DA',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A70',
+        'light-outline-variant': '#BEC9BE',
+        'light-inverse-surface': '#2D322D',
+        'light-inverse-on-surface': '#EEF2EB',
+        'light-inverse-primary': '#83D89F',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#83D89F',
+        'dark-on-primary': '#00391D',
+        'dark-primary-container': '#1A7444',
+        'dark-on-primary-container': '#A0F7BB',
+        'dark-secondary': '#F6BD5A',
+        'dark-on-secondary': '#432C00',
+        'dark-secondary-container': '#926400',
+        'dark-on-secondary-container': '#FFEED8',
+        'dark-tertiary': '#D3C69F',
+        'dark-on-tertiary': '#373014',
+        'dark-tertiary-container': '#B7AB85',
+        'dark-on-tertiary-container': '#473F22',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101411',
+        'dark-on-background': '#DFE4DD',
+        'dark-surface': '#101411',
+        'dark-surface-dim': '#101411',
+        'dark-surface-bright': '#363A36',
+        'dark-surface-container-lowest': '#0B0F0C',
+        'dark-surface-container-low': '#181D19',
+        'dark-surface-container': '#1C211D',
+        'dark-surface-container-high': '#262B27',
+        'dark-surface-container-highest': '#313631',
+        'dark-on-surface': '#DFE4DD',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BEC9BE',
+        'dark-outline': '#899389',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#DFE4DD',
+        'dark-inverse-on-surface': '#2D322D',
+        'dark-inverse-primary': '#0D6C3D',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Erica One"', 'sans-serif'],
+        'headline': ['"Noto Serif"', 'sans-serif'],
+        'title': ['"Noto Serif"', 'sans-serif'],
+        'body': ['"Noto Serif"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Erica+One&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- 顶部品牌栏 -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">虫鸣图鉴</h1>
+          <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">我的档案与成就</p>
+        </div>
+      </div>
+
+      <button type="button" aria-label="设置" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container active:scale-[0.96] transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 收藏家身份卡 -->
+      <section aria-label="收藏家档案" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">hiking</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">林间探索者</h2>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">LV.6</span>
+              </div>
+              <p class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">猎手编号 CM-2048 · 博物猎手</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 升级经验条 -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">距离 LV.7 自然学者</span>
+            <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">1,420 / 2,000 EXP</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+            <div class="h-full w-3/4 rounded-full bg-light-primary"></div>
+          </div>
+        </div>
+
+        <!-- 核心数据条 -->
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant text-center">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-display text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">18/120</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">已收集物种</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-display text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">2</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SSR 稀有卡</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-display text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">5,420</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">图鉴总战力</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 探索勋章成就 -->
+      <section aria-label="探索勋章" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">探索勋章</h2>
+          <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">已点亮 3 / 12</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <!-- 勋章 1 -->
+          <article class="h-full rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bug_report</span>
+              </span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">已获得</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">甲虫猎手</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">收集 5 种鞘翅目昆虫卡牌</p>
+            </div>
+          </article>
+
+          <!-- 勋章 2 -->
+          <article class="h-full rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stars</span>
+              </span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">已获得</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">SSR 捕手</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">解锁至少 2 张 SSR 稀有卡</p>
+            </div>
+          </article>
+
+          <!-- 勋章 3 -->
+          <article class="h-full rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+              </span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">已获得</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">湿地寻踪</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">在湿地公园完成 10 次拍摄</p>
+            </div>
+          </article>
+
+          <!-- 勋章 4（进行中） -->
+          <article class="h-full rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-variant text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flutter_dash</span>
+              </span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3 / 5</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">鳞翅大师</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">收集 5 种蝴蝶与蛾类卡牌</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 探索足迹与常用功能 -->
+      <section aria-label="探索足迹" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">近期探索足迹</h2>
+
+        <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant">
+          <div class="px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">location_on</span>
+              <div class="flex flex-col">
+                <span class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">杭州 · 西溪湿地林缘</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">捕获独角仙、碧伟蜓等 7 种</span>
+              </div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">12-10</span>
+          </div>
+
+          <div class="px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">location_on</span>
+              <div class="flex flex-col">
+                <span class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">杭州 · 植物园百草园</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">捕获中华大刀螳等 5 种</span>
+              </div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">11-28</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 底部小程序导航栏：图鉴 / 主页 / 拍照 / 成就 -->
+    <nav aria-label="主导航" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-sm grid grid-cols-4 items-center">
+      <a href="../atlas-home/AtlasHome.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+        <span class="font-headline text-label-sm" data-design-text-token="label-sm">图鉴</span>
+      </a>
+
+      <a href="../home/Home.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="font-headline text-label-sm" data-design-text-token="label-sm">主页</span>
+      </a>
+
+      <a href="../camera-scan/CameraScan.html" class="flex flex-col items-center gap-gutter-xs text-light-secondary hover:opacity-85">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">photo_camera</span>
+        <span class="font-headline text-label-sm" data-design-text-token="label-sm">拍照</span>
+      </a>
+
+      <a href="#profile" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">military_tech</span>
+        <span class="font-headline text-label-sm" data-design-text-token="label-sm">成就</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
