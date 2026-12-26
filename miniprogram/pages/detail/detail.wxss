@@ -1,0 +1,36 @@
+/* detail 页局部样式 */
+.icon-btn,
+.tab-btn {
+  background: transparent;
+  line-height: normal;
+  padding: 0;
+}
+.icon-btn::after,
+.tab-btn::after {
+  border: none;
+}
+.tab-active {
+  background: #ffffff;
+  color: #005a31;
+  border: 1px solid #bec9be;
+}
+.move-icon {
+  margin-top: 4px;
+}
+.foil-shimmer {
+  left: 0;
+  width: 33.3333%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+}
+.footer-bar {
+  width: 100%;
+  max-width: 420px;
+  transform: translateX(-50%);
+}
+.poster-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 720px;
+  height: 1040px;
+}

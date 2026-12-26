@@ -1,0 +1,16 @@
+/* generate 页局部样式 */
+.icon-btn,
+.tab-btn {
+  background: transparent;
+  line-height: normal;
+  padding: 0;
+}
+.icon-btn::after,
+.tab-btn::after {
+  border: none;
+}
+.footer-bar {
+  width: 100%;
+  max-width: 420px;
+  transform: translateX(-50%);
+}

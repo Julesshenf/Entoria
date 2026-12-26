@@ -1,0 +1,55 @@
+// Material Symbols Outlined 码点表（与 web 版 material-symbols-outlined 字体一致）
+const CODEPOINTS = {
+  eco: 'ea35',
+  workspace_premium: 'e7af',
+  photo_camera: 'e412',
+  add_a_photo: 'e439',
+  photo_library: 'e413',
+  arrow_forward: 'e5c8',
+  chevron_right: 'e5cc',
+  menu_book: 'ea19',
+  home: 'e9b2',
+  military_tech: 'ea3f',
+  arrow_back: 'e5c4',
+  replay: 'e042',
+  qr_code_scanner: 'f206',
+  biotech: 'ea3a',
+  bolt: 'ea0b',
+  auto_awesome: 'e65f',
+  play_arrow: 'e037',
+  center_focus_strong: 'e3b4',
+  macro_off: 'f8d2',
+  grid_on: 'e3ec',
+  close: 'e5cd',
+  flash_on: 'e3e7',
+  flash_off: 'e3e6',
+  lightbulb: 'e90f',
+  search: 'ef7a',
+  search_off: 'ea76',
+  check_circle: 'f0be',
+  public: 'e80b',
+  stars: 'e8d0',
+  location_on: 'f1db',
+  share: 'e80d',
+  settings: 'e8b8',
+  hiking: 'e50a',
+  expand_more: 'e5cf',
+  expand_less: 'e5ce',
+  chevron_left: 'e5cb',
+  keyboard_arrow_up: 'e316',
+  keyboard_arrow_down: 'e313',
+  my_location: 'e55c',
+  visibility: 'e8f4',
+  air: 'efd8',
+  shield: 'e9e0',
+  bug_report: 'e868',
+  explore: 'e87a',
+  flutter_dash: 'e00b',
+};
+
+function glyph(name) {
+  const hex = CODEPOINTS[name];
+  return hex ? String.fromCodePoint(parseInt(hex, 16)) : '';
+}
+
+module.exports = { CODEPOINTS, glyph };

@@ -1,0 +1,163 @@
+<view class="page-root">
+  <view class="page-shell bg-light-surface text-light-on-surface">
+    <!-- 顶部品牌栏 -->
+    <view class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm" style="padding-top: {{statusBarHeight + 12}}px;">
+      <view class="flex items-center gap-gutter-sm min-w-0">
+        <view class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <ms-icon name="eco" size="{{20}}" />
+        </view>
+        <view class="min-w-0">
+          <view class="font-headline text-headline-md text-light-on-surface truncate">虫鸣图鉴</view>
+          <view class="font-label text-label-sm text-light-on-surface-variant truncate">我的档案与成就</view>
+        </view>
+      </view>
+
+      <button class="icon-btn flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface shrink-0" bindtap="openSettings">
+        <ms-icon name="settings" size="{{20}}" />
+      </button>
+    </view>
+
+    <scroll-view scroll-y class="page-scroll pb-24">
+      <view class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- 收藏家身份卡 -->
+        <view class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <view class="flex items-center justify-between gap-gutter-md">
+            <view class="flex items-center gap-gutter-md min-w-0">
+              <view class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <ms-icon name="hiking" size="{{28}}" />
+              </view>
+              <view class="flex flex-col gap-gutter-xs min-w-0">
+                <view class="flex items-center gap-gutter-xs">
+                  <view class="font-headline text-headline-md text-light-on-surface truncate">林间探索者</view>
+                  <view class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums whitespace-nowrap shrink-0">LV.{{level}}</view>
+                </view>
+                <view class="font-label text-label-sm text-light-on-surface-variant tabular-nums truncate">猎手编号 CM-2048 · 博物猎手</view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 升级经验条 -->
+          <view class="flex flex-col gap-gutter-xs">
+            <view class="flex items-center justify-between gap-gutter-sm">
+              <view class="font-label text-label-sm text-light-on-surface-variant">距离 LV.{{level + 1}} 自然学者</view>
+              <view class="font-label text-label-sm text-light-primary tabular-nums">{{expText}} / {{nextLevelExpText}} EXP</view>
+            </view>
+            <view class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+              <view class="h-full rounded-full bg-light-primary" style="width: {{expPct}}%;" />
+            </view>
+          </view>
+
+          <!-- 核心数据条 -->
+          <view class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant text-center">
+            <view class="flex flex-col gap-gutter-xs">
+              <view class="font-display text-headline-md text-light-primary tabular-nums">{{collectedCount}}/{{totalDexCount}}</view>
+              <view class="font-label text-label-sm text-light-on-surface-variant">已收集物种</view>
+            </view>
+            <view class="flex flex-col gap-gutter-xs">
+              <view class="font-display text-headline-md text-light-secondary tabular-nums">{{ssrCount}}</view>
+              <view class="font-label text-label-sm text-light-on-surface-variant">SSR 稀有卡</view>
+            </view>
+            <view class="flex flex-col gap-gutter-xs">
+              <view class="font-display text-headline-md text-light-on-surface tabular-nums">{{totalPowerText}}</view>
+              <view class="font-label text-label-sm text-light-on-surface-variant">图鉴总战力</view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 探索勋章成就 -->
+        <view class="flex flex-col gap-gutter-sm">
+          <view class="flex items-center justify-between gap-gutter-sm">
+            <view class="font-headline text-title-md text-light-on-surface">探索勋章</view>
+            <view class="font-label text-label-sm text-light-primary tabular-nums">已点亮 {{unlockedBadgesCount}} / 12</view>
+          </view>
+
+          <view class="grid grid-cols-2 gap-gutter-md">
+            <view
+              wx:for="{{badges}}"
+              wx:key="id"
+              class="h-full rounded border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm {{item.unlocked ? 'bg-light-surface-container-lowest' : 'bg-light-surface-container-low'}}"
+            >
+              <view class="flex items-center justify-between gap-gutter-xs">
+                <view class="flex items-center justify-center w-9 h-9 rounded-full {{item.unlocked ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-surface-variant text-light-on-surface-variant'}}">
+                  <ms-icon name="{{item.icon}}" size="{{20}}" filled="{{item.unlocked}}" />
+                </view>
+                <view class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm tabular-nums whitespace-nowrap {{item.unlocked ? 'bg-light-primary-container text-light-on-primary-container' : 'bg-light-surface-variant text-light-on-surface-variant'}}">
+                  {{item.unlocked ? '已获得' : (item.progressLabel || '进行中')}}
+                </view>
+              </view>
+              <view class="flex flex-col gap-gutter-xs">
+                <view class="font-headline text-title-sm text-light-on-surface">{{item.title}}</view>
+                <view class="font-body text-body-sm text-light-on-surface-variant">{{item.description}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 探索足迹 -->
+        <view class="flex flex-col gap-gutter-sm">
+          <view class="font-headline text-title-md text-light-on-surface">近期探索足迹</view>
+
+          <view class="rounded bg-light-surface-container-lowest border border-light-outline-variant">
+            <view
+              wx:for="{{footprints}}"
+              wx:key="id"
+              class="px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm {{index > 0 ? 'border-t border-light-outline-variant' : ''}}"
+            >
+              <view class="flex items-center gap-gutter-sm min-w-0">
+                <ms-icon name="location_on" size="{{20}}" class="text-light-primary" />
+                <view class="flex flex-col min-w-0">
+                  <view class="font-headline text-title-sm text-light-on-surface truncate">{{item.location}}</view>
+                  <view class="font-label text-label-sm text-light-on-surface-variant tabular-nums truncate">{{item.detail}}</view>
+                </view>
+              </view>
+              <view class="font-label text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap shrink-0">{{item.date}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 设置弹窗 -->
+    <view wx:if="{{settingsOpen}}" class="fixed inset-0 z-50 flex items-end justify-center p-page-margin" style="background:rgba(0,0,0,0.45);" bindtap="closeSettings">
+      <view class="w-full max-w-dialog rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md" catchtap="noop">
+        <view class="flex items-center justify-between">
+          <view class="font-headline text-title-md text-light-on-surface">偏好设置</view>
+          <button class="close-btn w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant" bindtap="closeSettings">
+            <ms-icon name="close" size="{{20}}" />
+          </button>
+        </view>
+
+        <view>
+          <view class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <view class="min-w-0">
+              <view class="font-headline text-title-sm text-light-on-surface">铸卡自动播放动画</view>
+              <view class="font-body text-body-sm text-light-on-surface-variant">拍摄后自动依次展示 4 步成卡</view>
+            </view>
+            <button class="switch {{autoPlayAnim ? 'switch-on' : 'switch-off'}}" bindtap="toggleAutoPlay">
+              <view class="switch-dot {{autoPlayAnim ? 'dot-on' : ''}}" />
+            </button>
+          </view>
+
+          <view class="py-gutter-sm flex items-center justify-between gap-gutter-md border-t border-light-outline-variant">
+            <view class="min-w-0">
+              <view class="font-headline text-title-sm text-light-on-surface">高清海报导出</view>
+              <view class="font-body text-body-sm text-light-on-surface-variant">保存 PNG 卡牌海报时启用 2x 分辨率</view>
+            </view>
+            <button class="switch {{highQualityExport ? 'switch-on' : 'switch-off'}}" bindtap="toggleHighQuality">
+              <view class="switch-dot {{highQualityExport ? 'dot-on' : ''}}" />
+            </button>
+          </view>
+        </view>
+
+        <view class="flex items-center gap-gutter-sm pt-gutter-xs">
+          <button class="flex-1 min-h-40 rounded bg-light-surface-container border border-light-outline-variant font-headline text-label-md text-light-on-surface" bindtap="resetData">重置示例数据</button>
+          <button class="flex-1 min-h-40 rounded bg-light-primary font-headline text-label-md text-light-on-primary" bindtap="closeSettings">完成</button>
+        </view>
+      </view>
+    </view>
+
+    <bottom-nav current="profile" bindnavigate="onNav" />
+    <toast message="{{toastMsg}}" />
+  </view>
+</view>

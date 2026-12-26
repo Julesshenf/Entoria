@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "disableScroll": true,
+  "usingComponents": {
+    "ms-icon": "../../components/icon/icon",
+    "insect-image": "../../components/insect-image/insect-image",
+    "toast": "../../components/toast/toast"
+  }
+}

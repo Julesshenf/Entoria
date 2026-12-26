@@ -1,0 +1,37 @@
+/* profile 页局部样式 */
+.icon-btn,
+.close-btn,
+.switch {
+  background: transparent;
+  line-height: normal;
+  padding: 0;
+}
+.icon-btn::after,
+.close-btn::after,
+.switch::after {
+  border: none;
+}
+.switch {
+  width: 44px;
+  height: 24px;
+  border-radius: 9999px;
+  padding: 2px;
+  flex-shrink: 0;
+  transition: background 150ms;
+}
+.switch-on {
+  background: #005a31;
+}
+.switch-off {
+  background: #bec9be;
+}
+.switch-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  transition: transform 150ms;
+}
+.dot-on {
+  transform: translateX(20px);
+}

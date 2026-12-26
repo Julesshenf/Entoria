@@ -1,0 +1,19 @@
+/* globe 页局部样式 */
+.icon-btn,
+.dir-btn,
+.drawer-btn,
+.hl-btn {
+  background: transparent;
+  line-height: normal;
+  padding: 0;
+}
+.icon-btn::after,
+.dir-btn::after,
+.drawer-btn::after,
+.hl-btn::after {
+  border: none;
+}
+.globe-canvas {
+  width: 300px;
+  height: 300px;
+}

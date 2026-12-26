@@ -1,0 +1,192 @@
+<view class="page-root">
+  <view class="page-shell bg-light-surface text-light-on-surface">
+    <!-- 顶部导航与收藏进度条 -->
+    <view class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-md" style="padding-top: {{statusBarHeight + 16}}px;">
+      <view class="flex items-center justify-between gap-gutter-sm">
+        <view class="flex items-center gap-gutter-sm min-w-0">
+          <view class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <ms-icon name="eco" size="{{20}}" />
+          </view>
+          <view class="min-w-0">
+            <view class="font-headline text-headline-md text-light-on-surface truncate">虫鸣图鉴</view>
+            <view class="font-label text-label-sm text-light-on-surface-variant truncate">FIELD SPECIMEN DEX</view>
+          </view>
+        </view>
+        <view class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant shrink-0">
+          <ms-icon name="stars" size="{{16}}" filled class="text-light-secondary" />
+          <view class="font-label text-label-sm text-light-on-surface tabular-nums whitespace-nowrap">总战力 {{totalPowerText}}</view>
+        </view>
+      </view>
+
+      <!-- 收藏进度条（含地区入口） -->
+      <view class="rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+        <view class="flex items-center justify-between gap-gutter-sm">
+          <view class="flex items-center gap-gutter-sm min-w-0">
+            <view class="font-headline text-title-sm text-light-on-surface whitespace-nowrap">图鉴收集进度</view>
+            <button class="region-btn flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0" bindtap="goGlobe">
+              <ms-icon name="public" size="{{14}}" />
+              <view class="font-label text-label-sm whitespace-nowrap">地区</view>
+              <ms-icon name="chevron_right" size="{{14}}" />
+            </button>
+          </view>
+          <view class="font-label text-label-md text-light-primary tabular-nums whitespace-nowrap shrink-0">
+            {{collectedCount}} / {{totalDexCount}} 种 ({{progressPct}}%)
+          </view>
+        </view>
+        <view class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+          <view class="h-full rounded-full bg-light-primary" style="width: {{progressPct}}%;" />
+        </view>
+      </view>
+
+      <!-- 搜索栏 -->
+      <view class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant">
+        <ms-icon name="search" size="{{18}}" class="text-light-on-surface-variant" />
+        <input
+          class="search-input flex-1 font-body text-body-md text-light-on-surface"
+          value="{{searchQuery}}"
+          placeholder="搜索昆虫名、学名或 #编号..."
+          placeholder-class="text-light-on-surface-variant"
+          bindinput="onSearchInput"
+        />
+        <button wx:if="{{searchQuery}}" class="clear-btn flex items-center justify-center text-light-on-surface-variant" bindtap="clearSearch">
+          <ms-icon name="close" size="{{18}}" />
+        </button>
+      </view>
+    </view>
+
+    <scroll-view scroll-y class="page-scroll pb-24">
+      <view class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+        <view class="w-full flex flex-col gap-gutter-md">
+
+          <!-- 分段切换：已收集 / 未解锁 -->
+          <view class="grid grid-cols-2 p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant gap-gutter-xs">
+            <button class="tab-btn min-h-38 py-gutter-xs px-gutter-md rounded-sm font-headline text-label-lg whitespace-nowrap {{activeTab === 'collected' ? 'tab-active' : 'text-light-on-surface-variant'}}" data-tab="collected" bindtap="switchTab">已收集 ({{collectedCount}})</button>
+            <button class="tab-btn min-h-38 py-gutter-xs px-gutter-md rounded-sm font-headline text-label-lg whitespace-nowrap {{activeTab === 'uncollected' ? 'tab-active' : 'text-light-on-surface-variant'}}" data-tab="uncollected" bindtap="switchTab">未解锁 ({{uncollectedTotal}})</button>
+          </view>
+
+          <!-- 目别筛选胶囊 -->
+          <scroll-view scroll-x class="filter-scroll">
+            <view class="flex items-center gap-gutter-sm pb-gutter-xs">
+              <button
+                wx:for="{{filters}}"
+                wx:key="value"
+                class="filter-chip shrink-0 flex items-center px-gutter-md py-gutter-xs rounded-full font-headline text-label-md whitespace-nowrap {{activeOrder === item.value ? 'chip-active' : 'chip-idle'}}"
+                data-value="{{item.value}}"
+                bindtap="switchOrder"
+              >{{item.label}}</button>
+            </view>
+          </scroll-view>
+
+          <!-- 面板 1：已收集昆虫卡册 -->
+          <block wx:if="{{activeTab === 'collected'}}">
+            <view class="flex flex-col gap-gutter-lg">
+              <block wx:if="{{showSpotlight}}">
+                <view class="flex flex-col gap-gutter-sm">
+                  <view class="flex items-center justify-between">
+                    <view class="font-headline text-title-md text-light-on-surface">最新稀有捕获</view>
+                    <view class="font-label text-label-sm text-light-on-surface-variant tabular-nums">{{spotlight.captureDate}}</view>
+                  </view>
+
+                  <button class="w-full text-left rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" data-id="{{spotlight.id}}" bindtap="onSelectSpecies">
+                    <view class="flex items-center justify-between gap-gutter-sm w-full">
+                      <view class="min-w-0">
+                        <view class="font-headline text-title-md text-light-on-surface truncate">{{spotlight.name}}</view>
+                        <view class="font-label text-label-sm text-light-on-surface-variant truncate">#{{spotlight.number}} · {{spotlight.latinName}}</view>
+                      </view>
+                      <view class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums whitespace-nowrap shrink-0">
+                        {{spotlight.rarity}} · HP {{spotlight.hp}}
+                      </view>
+                    </view>
+
+                    <view class="w-full h-44 rounded-sm bg-light-surface-container overflow-hidden border border-light-outline-variant">
+                      <insect-image src="{{spotlight.imageUrl}}" order="{{spotlight.order}}" fallbackTitle="{{spotlight.name}}" />
+                    </view>
+
+                    <view class="flex items-center justify-between gap-gutter-sm w-full">
+                      <view class="flex items-center gap-gutter-xs min-w-0">
+                        <ms-icon name="location_on" size="{{16}}" class="text-light-tertiary" />
+                        <view class="font-body text-body-sm text-light-on-surface-variant truncate">{{spotlight.location}}</view>
+                      </view>
+                      <view class="font-label text-label-md text-light-primary tabular-nums whitespace-nowrap shrink-0">战力 {{spotlight.power}}</view>
+                    </view>
+                  </button>
+                </view>
+              </block>
+
+              <!-- 双栏昆虫卡牌网格 -->
+              <view class="flex flex-col gap-gutter-sm">
+                <view class="flex items-center justify-between">
+                  <view class="font-headline text-title-md text-light-on-surface">我的昆虫卡册</view>
+                  <view class="font-label text-label-sm text-light-on-surface-variant tabular-nums">显示 {{gridSpecies.length}} 张</view>
+                </view>
+
+                <view wx:if="{{gridSpecies.length > 0}}" class="grid grid-cols-2 gap-gutter-md">
+                  <button
+                    wx:for="{{gridSpecies}}"
+                    wx:key="id"
+                    class="h-full text-left rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex flex-col justify-between gap-gutter-sm"
+                    data-id="{{item.id}}"
+                    bindtap="onSelectSpecies"
+                  >
+                    <view class="flex flex-col gap-gutter-sm w-full">
+                      <view class="flex items-center justify-between gap-gutter-xs">
+                        <view class="font-headline text-title-sm text-light-on-surface truncate">{{item.name}}</view>
+                        <view class="font-label text-label-sm text-light-secondary tabular-nums whitespace-nowrap shrink-0">HP {{item.hp}}</view>
+                      </view>
+                      <view class="w-full h-28 rounded-sm bg-light-surface-container overflow-hidden border border-light-outline-variant">
+                        <insect-image src="{{item.imageUrl}}" order="{{item.order}}" fallbackTitle="{{item.name}}" />
+                      </view>
+                    </view>
+                    <view class="flex items-center justify-between gap-gutter-xs w-full">
+                      <view class="font-label text-label-sm text-light-on-surface-variant tabular-nums truncate">#{{item.number}} · {{item.order}}</view>
+                      <view class="px-gutter-xs py-gutter-xs rounded-sm font-label text-label-sm shrink-0 {{item.rarityClass}}">{{item.rarity}}</view>
+                    </view>
+                  </button>
+                </view>
+
+                <view wx:else class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col items-center gap-gutter-sm text-center">
+                  <ms-icon name="search_off" size="{{32}}" class="text-light-on-surface-variant" />
+                  <view class="font-body text-body-md text-light-on-surface-variant">当前筛选条件下暂无已收集卡牌，去户外拍一张新标本吧。</view>
+                </view>
+              </view>
+            </view>
+          </block>
+
+          <!-- 面板 2：未解锁昆虫线索 -->
+          <block wx:if="{{activeTab === 'uncollected'}}">
+            <view class="flex flex-col gap-gutter-md">
+              <block wx:if="{{filteredUncollected.length > 0}}">
+                <view
+                  wx:for="{{filteredUncollected}}"
+                  wx:key="id"
+                  class="w-full rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm"
+                >
+                  <view class="flex items-center justify-between gap-gutter-sm">
+                    <view class="min-w-0">
+                      <view class="font-headline text-title-md text-light-on-surface">{{item.name}}</view>
+                      <view class="font-label text-label-sm text-light-on-surface-variant">#{{item.number}} · {{item.orderLabel}}</view>
+                    </view>
+                    <view class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm whitespace-nowrap shrink-0 {{item.clueBadge === '传说线索' ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-surface-variant text-light-on-surface-variant'}}">
+                      {{item.clueBadge || '未解锁'}}
+                    </view>
+                  </view>
+                  <view class="font-body text-body-sm text-light-on-surface-variant">{{item.clueText || item.summary}}</view>
+                  <view class="pt-gutter-xs">
+                    <button class="w-full min-h-40 py-gutter-xs px-gutter-md rounded bg-light-primary text-light-on-primary font-headline text-label-lg" data-id="{{item.id}}" bindtap="onStartUnlock">前往拍摄解锁</button>
+                  </view>
+                </view>
+              </block>
+              <view wx:else class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col items-center gap-gutter-sm text-center">
+                <ms-icon name="check_circle" size="{{32}}" class="text-light-primary" />
+                <view class="font-body text-body-md text-light-on-surface-variant">当前分类下的图鉴线索已全部解锁！</view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </scroll-view>
+
+    <bottom-nav current="atlas" bindnavigate="onNav" />
+    <toast message="{{toastMsg}}" />
+  </view>
+</view>

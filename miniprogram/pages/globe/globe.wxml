@@ -1,0 +1,101 @@
+<view class="page-root">
+  <view class="page-shell bg-light-surface text-light-on-surface">
+    <!-- 顶部上下文导航 -->
+    <view class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm" style="padding-top: {{statusBarHeight + 12}}px;">
+      <button class="icon-btn flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface shrink-0" bindtap="onBack">
+        <ms-icon name="arrow_back" size="{{20}}" />
+      </button>
+
+      <view class="text-center min-w-0">
+        <view class="font-headline text-title-md text-light-on-surface truncate">地区图鉴</view>
+        <view class="font-label text-label-sm text-light-on-surface-variant truncate">拖拽 3D 地球探索国家与城市</view>
+      </view>
+
+      <button class="icon-btn flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0" bindtap="locateChina">
+        <ms-icon name="my_location" size="{{20}}" />
+      </button>
+    </view>
+
+    <view class="flex-1 px-page-margin pt-gutter-md pb-gutter-md flex flex-col gap-gutter-md">
+      <view class="relative rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-gutter-sm">
+        <!-- 当前选中地区浮标 -->
+        <view class="w-full flex items-center justify-between gap-gutter-sm">
+          <view class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant min-w-0">
+            <ms-icon name="public" size="{{16}}" class="text-light-primary" />
+            <view class="font-headline text-label-md text-light-on-surface truncate tabular-nums">{{activeCountry.name}} · 已收集 {{activeCountry.countLabel}}</view>
+          </view>
+          <view class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap shrink-0">上下左右可拖动</view>
+        </view>
+
+        <!-- 3D 地球 Canvas -->
+        <view class="relative w-full flex items-center justify-center py-gutter-xs">
+          <canvas type="2d" id="globeCanvas" class="globe-canvas" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd" />
+        </view>
+
+        <!-- 方向微调按钮 + 城市提示 -->
+        <view class="w-full flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+          <view class="flex items-center gap-gutter-xs">
+            <button class="dir-btn w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center" data-dir="left" bindtap="nudge">
+              <ms-icon name="chevron_left" size="{{16}}" />
+            </button>
+            <button class="dir-btn w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center" data-dir="up" bindtap="nudge">
+              <ms-icon name="keyboard_arrow_up" size="{{16}}" />
+            </button>
+            <button class="dir-btn w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center" data-dir="down" bindtap="nudge">
+              <ms-icon name="keyboard_arrow_down" size="{{16}}" />
+            </button>
+            <button class="dir-btn w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center" data-dir="right" bindtap="nudge">
+              <ms-icon name="chevron_right" size="{{16}}" />
+            </button>
+          </view>
+          <view class="font-label text-label-sm text-light-on-surface-variant truncate">{{activeCountry.citiesLabel}}</view>
+        </view>
+
+        <!-- 选中区域代表物种快捷入口 -->
+        <view wx:if="{{showHighlights}}" class="w-full flex items-center gap-gutter-xs pt-gutter-xs flex-wrap">
+          <view class="font-label text-label-sm text-light-on-surface-variant">区域代表：</view>
+          <block wx:for="{{activeCountry.highlightSpecies}}" wx:key="*this">
+            <button wx:if="{{item.clickable}}" class="hl-btn font-label text-label-sm text-light-primary underline underline-offset-2" data-name="{{item.name}}" bindtap="onSelectSpeciesByName">{{item.name}}</button>
+            <view wx:else class="font-label text-label-sm text-light-on-surface-variant">{{item.name}}</view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <!-- 下半区：国家菜单抽屉 -->
+    <view class="sticky bottom-0 z-30 w-full bg-light-surface-container-lowest border-t border-light-outline-variant rounded-t-lg px-page-margin pt-gutter-sm pb-safe flex flex-col gap-gutter-sm">
+      <view class="flex flex-col items-center gap-gutter-xs">
+        <view class="w-10 h-1 rounded-full bg-light-outline-variant" />
+        <view class="w-full flex items-center justify-between gap-gutter-sm">
+          <view class="flex items-center gap-gutter-xs">
+            <view class="font-headline text-title-md text-light-on-surface">国家与城市图鉴</view>
+            <view class="font-label text-label-sm text-light-on-surface-variant tabular-nums">(6 个国家)</view>
+          </view>
+          <button class="drawer-btn flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant text-light-primary whitespace-nowrap" bindtap="toggleDrawer">
+            <view class="font-label text-label-sm">{{drawerOpen ? '隐藏菜单' : '拉出菜单'}}</view>
+            <ms-icon name="{{drawerOpen ? 'expand_more' : 'expand_less'}}" size="{{16}}" />
+          </button>
+        </view>
+      </view>
+
+      <view wx:if="{{drawerOpen}}" class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs pb-gutter-sm">
+        <button
+          wx:for="{{countryList}}"
+          wx:key="key"
+          class="text-left rounded bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs {{item.isSelected ? 'border-2 border-light-primary' : 'border border-light-outline-variant'}}"
+          data-key="{{item.key}}"
+          bindtap="selectCountry"
+        >
+          <view class="flex items-center justify-between gap-gutter-xs">
+            <view class="flex items-center gap-gutter-xs min-w-0">
+              <view class="w-3 h-3 rounded-full shrink-0 {{item.dotClass}}" />
+              <view class="font-headline text-title-sm text-light-on-surface truncate">{{item.name}}</view>
+            </view>
+            <view class="font-label text-label-sm tabular-nums shrink-0 {{item.isSelected ? 'text-light-primary' : 'text-light-on-surface-variant'}}">{{item.collected}}/{{item.total}}</view>
+          </view>
+          <view class="font-label text-label-sm text-light-on-surface-variant truncate">{{item.shortCities}}</view>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

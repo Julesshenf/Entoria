@@ -1,0 +1,1 @@
+<view class="material-symbols-outlined {{filled ? 'icon-filled' : 'icon-outlined'}}" style="font-size: {{size}}px;">{{glyph}}</view>

@@ -1,0 +1,15 @@
+/* home 页局部样式 */
+.nav-pill,
+.stat-card,
+.link-btn {
+  background: transparent;
+  line-height: normal;
+}
+.nav-pill::after,
+.stat-card::after,
+.link-btn::after {
+  border: none;
+}
+.stat-card {
+  padding: 12px;
+}

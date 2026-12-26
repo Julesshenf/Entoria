@@ -1,0 +1,140 @@
+<view class="page-root">
+  <view class="page-shell bg-light-surface text-light-on-surface">
+    <!-- 顶部品牌栏 -->
+    <view class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm" style="padding-top: {{statusBarHeight + 12}}px;">
+      <view class="flex items-center gap-gutter-sm min-w-0">
+        <view class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <ms-icon name="eco" size="{{20}}" />
+        </view>
+        <view class="min-w-0">
+          <view class="font-headline text-headline-md text-light-on-surface truncate">虫鸣图鉴</view>
+          <view class="font-label text-label-sm text-light-on-surface-variant truncate">自然博物 · 昆虫卡牌</view>
+        </view>
+      </view>
+
+      <button class="nav-pill flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0" bindtap="goProfile">
+        <ms-icon name="workspace_premium" size="{{16}}" filled />
+        <view class="font-label text-label-sm tabular-nums whitespace-nowrap">LV.{{level}} 博物猎手</view>
+      </button>
+    </view>
+
+    <scroll-view scroll-y class="page-scroll pb-24">
+      <view class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- 主行动入口：拍照生成昆虫卡牌 -->
+        <view class="rounded-md bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-md">
+          <view class="flex items-start justify-between gap-gutter-sm">
+            <view class="flex flex-col gap-gutter-xs min-w-0">
+              <view class="font-label text-label-sm text-light-on-primary-container">AI 标本识别引擎</view>
+              <view class="font-headline text-headline-lg text-light-on-primary">拍下身边的昆虫，铸造专属图鉴卡牌</view>
+            </view>
+            <view class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <ms-icon name="photo_camera" size="{{24}}" />
+            </view>
+          </view>
+
+          <view class="font-body text-body-sm text-light-on-primary-container">自动识别中文俗名与拉丁学名，实时生成包含 HP、招式与战力评级的宝可梦风格收藏卡。</view>
+
+          <view class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button class="flex-1 min-h-42 flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary" bindtap="goCamera">
+              <ms-icon name="add_a_photo" size="{{18}}" />
+              <view class="font-headline text-label-lg whitespace-nowrap">立即拍摄识别</view>
+            </button>
+            <button class="min-h-42 flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary-container" bindtap="openAlbum">
+              <ms-icon name="photo_library" size="{{18}}" />
+              <view class="font-headline text-label-lg whitespace-nowrap">相册</view>
+            </button>
+          </view>
+        </view>
+
+        <!-- 收藏战力概览 -->
+        <view class="grid grid-cols-3 gap-gutter-sm">
+          <button class="stat-card text-left rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs" bindtap="goAtlas">
+            <view class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">已收集</view>
+            <view class="font-display text-headline-md text-light-primary tabular-nums">{{collectedCount}}/{{totalDexCount}}</view>
+          </button>
+          <button class="stat-card text-left rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs" bindtap="goAtlas">
+            <view class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">SSR 稀有</view>
+            <view class="font-display text-headline-md text-light-secondary tabular-nums">{{ssrCount}}</view>
+          </button>
+          <button class="stat-card text-left rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs" bindtap="goProfile">
+            <view class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">总战力</view>
+            <view class="font-display text-headline-md text-light-on-surface tabular-nums">{{totalPowerText}}</view>
+          </button>
+        </view>
+
+        <!-- 今日一虫 · 推荐图鉴 -->
+        <view class="flex flex-col gap-gutter-sm">
+          <view class="flex items-center justify-between gap-gutter-sm">
+            <view class="font-headline text-title-md text-light-on-surface">今日推荐物种</view>
+            <view class="font-label text-label-sm text-light-on-surface-variant">每日图鉴精选</view>
+          </view>
+
+          <view class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <view class="flex items-center justify-between gap-gutter-sm">
+              <view class="min-w-0">
+                <view class="font-headline text-title-md text-light-on-surface truncate">{{featured.name}}</view>
+                <view class="font-label text-label-sm text-light-on-surface-variant truncate">#{{featured.number}} · {{featured.latinName}}</view>
+              </view>
+              <view class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums whitespace-nowrap shrink-0">
+                {{featured.rarity}} · HP {{featured.hp}}
+              </view>
+            </view>
+
+            <button class="w-full h-40 rounded-sm bg-light-surface-container overflow-hidden border border-light-outline-variant block" data-id="{{featured.id}}" bindtap="onSelectSpecies">
+              <insect-image src="{{featured.imageUrl}}" order="{{featured.order}}" fallbackTitle="{{featured.name}}" />
+            </button>
+
+            <view class="font-body text-body-sm text-light-on-surface-variant">{{featured.summary}}</view>
+
+            <view class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <view class="font-label text-label-sm text-light-on-surface-variant tabular-nums">{{featured.orderLabel}} · 战力 {{featured.power}}</view>
+              <button class="link-btn flex items-center gap-gutter-xs font-headline text-label-lg text-light-primary" data-id="{{featured.id}}" bindtap="onSelectSpecies">
+                <view>查看卡牌</view>
+                <ms-icon name="arrow_forward" size="{{16}}" />
+              </button>
+            </view>
+          </view>
+        </view>
+
+        <!-- 近期捕获卡册预览 -->
+        <view class="flex flex-col gap-gutter-sm">
+          <view class="flex items-center justify-between gap-gutter-sm">
+            <view class="font-headline text-title-md text-light-on-surface">近期捕获卡牌</view>
+            <button class="link-btn flex items-center gap-gutter-xs font-headline text-label-md text-light-primary" bindtap="goAtlas">
+              <view>全部图鉴</view>
+              <ms-icon name="chevron_right" size="{{16}}" />
+            </button>
+          </view>
+
+          <view class="grid grid-cols-2 gap-gutter-md">
+            <button
+              wx:for="{{recentCaptures}}"
+              wx:key="id"
+              class="h-full text-left rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex flex-col justify-between gap-gutter-sm"
+              data-id="{{item.id}}"
+              bindtap="onSelectSpecies"
+            >
+              <view class="flex flex-col gap-gutter-sm w-full">
+                <view class="flex items-center justify-between gap-gutter-xs">
+                  <view class="font-headline text-title-sm text-light-on-surface truncate">{{item.name}}</view>
+                  <view class="font-label text-label-sm text-light-secondary tabular-nums whitespace-nowrap shrink-0">HP {{item.hp}}</view>
+                </view>
+                <view class="w-full h-24 rounded-sm bg-light-surface-container overflow-hidden border border-light-outline-variant">
+                  <insect-image src="{{item.imageUrl}}" order="{{item.order}}" fallbackTitle="{{item.name}}" />
+                </view>
+              </view>
+              <view class="flex items-center justify-between gap-gutter-xs w-full">
+                <view class="font-label text-label-sm text-light-on-surface-variant tabular-nums truncate">#{{item.number}} · {{item.order}}</view>
+                <view class="px-gutter-xs py-gutter-xs rounded-sm font-label text-label-sm shrink-0 {{item.rarityClass}}">{{item.rarity}}</view>
+              </view>
+            </button>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <bottom-nav current="home" bindnavigate="onNav" />
+    <toast message="{{toastMsg}}" />
+  </view>
+</view>

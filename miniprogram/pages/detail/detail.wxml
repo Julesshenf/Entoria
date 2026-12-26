@@ -1,0 +1,161 @@
+<view class="page-root">
+  <view class="page-shell bg-light-surface text-light-on-surface">
+    <!-- 上下文顶部导航栏 -->
+    <view class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm" style="padding-top: {{statusBarHeight + 12}}px;">
+      <button class="icon-btn flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface shrink-0" bindtap="onBack">
+        <ms-icon name="arrow_back" size="{{20}}" />
+      </button>
+
+      <view class="text-center min-w-0">
+        <view class="font-headline text-title-md text-light-on-surface truncate">{{species.name}}</view>
+        <view class="font-label text-label-sm text-light-on-surface-variant tabular-nums truncate">#{{species.number}} · {{species.orderLabel}}</view>
+      </view>
+
+      <button class="icon-btn flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface shrink-0" open-type="share">
+        <ms-icon name="share" size="{{20}}" />
+      </button>
+    </view>
+
+    <scroll-view scroll-y class="page-scroll pb-24">
+      <view class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- 宝可梦风格昆虫实体卡牌主体 -->
+        <view>
+          <view class="relative rounded-md p-gutter-sm border overflow-hidden animate-card-reveal {{frameClasses}}">
+            <view wx:if="{{isSSR}}" class="foil-shimmer pointer-events-none absolute inset-y-0 z-10 animate-foil-shimmer" />
+
+            <view class="relative z-0 rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+              <!-- 卡牌顶栏：稀有度 + 名称 + HP -->
+              <view class="flex items-start justify-between gap-gutter-sm">
+                <view class="flex flex-col gap-gutter-xs min-w-0">
+                  <view class="flex items-center gap-gutter-xs">
+                    <view class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm whitespace-nowrap {{rarityChipClass}}">{{species.rarityLabel}}</view>
+                    <view class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm whitespace-nowrap">{{species.seriesLabel}}</view>
+                  </view>
+                  <view class="font-headline text-headline-lg text-light-on-surface">{{species.name}}</view>
+                  <view class="font-label text-label-sm text-light-on-surface-variant truncate">{{species.latinName}}</view>
+                </view>
+
+                <view class="flex flex-col items-end shrink-0">
+                  <view class="font-label text-label-sm text-light-on-surface-variant">体力值</view>
+                  <view class="flex items-baseline gap-gutter-xs">
+                    <view class="font-label text-label-md text-light-secondary">HP</view>
+                    <view class="font-display text-display-lg-mobile text-light-secondary tabular-nums">{{species.hp}}</view>
+                  </view>
+                </view>
+              </view>
+
+              <!-- 标本摄影框 -->
+              <view class="flex flex-col gap-gutter-xs">
+                <view class="w-full h-52 rounded-sm bg-light-surface-container overflow-hidden border border-light-outline-variant">
+                  <insect-image src="{{species.imageUrl}}" order="{{species.order}}" fallbackTitle="{{species.name}}" />
+                </view>
+                <view class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-xs">
+                  <view class="font-label text-label-sm text-light-on-surface-variant tabular-nums">体长 {{species.length}}</view>
+                  <view class="font-label text-label-sm text-light-on-surface-variant tabular-nums">体重 {{species.weight}}</view>
+                  <view class="font-label text-label-sm text-light-primary tabular-nums">战力 {{species.power}}</view>
+                </view>
+              </view>
+
+              <!-- 宝可梦式趣味招式技能 -->
+              <view class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+                <view
+                  wx:for="{{species.moves}}"
+                  wx:key="name"
+                  class="flex items-start justify-between gap-gutter-sm {{index > 0 ? 'pt-gutter-sm border-t border-light-outline-variant' : ''}}"
+                >
+                  <view class="flex items-start gap-gutter-sm min-w-0">
+                    <view class="move-icon mt-gutter-xs flex items-center justify-center w-6 h-6 rounded-full shrink-0 {{item.tone === 'primary' ? 'bg-light-primary text-light-on-primary' : 'bg-light-secondary text-light-on-secondary'}}">
+                      <ms-icon name="{{item.icon}}" size="{{14}}" />
+                    </view>
+                    <view class="flex flex-col gap-gutter-xs min-w-0">
+                      <view class="font-headline text-title-sm text-light-on-surface">{{item.name}}</view>
+                      <view class="font-body text-body-sm text-light-on-surface-variant">{{item.description}}</view>
+                    </view>
+                  </view>
+                  <view class="font-display text-headline-md tabular-nums shrink-0 {{item.tone === 'primary' ? 'text-light-on-surface' : 'text-light-secondary'}}">{{item.damage}}</view>
+                </view>
+              </view>
+
+              <!-- 底部属性栏：攻击 / 防御 / 速度 -->
+              <view class="pt-gutter-sm border-t border-light-outline-variant grid grid-cols-3 gap-gutter-sm text-center">
+                <view class="rounded-sm bg-light-surface-container-low py-gutter-xs px-gutter-sm flex flex-col">
+                  <view class="font-label text-label-sm text-light-on-surface-variant">攻击力</view>
+                  <view class="font-label text-label-md text-light-on-surface tabular-nums">{{species.attack}}</view>
+                </view>
+                <view class="rounded-sm bg-light-surface-container-low py-gutter-xs px-gutter-sm flex flex-col">
+                  <view class="font-label text-label-sm text-light-on-surface-variant">甲壳防御</view>
+                  <view class="font-label text-label-md text-light-on-surface tabular-nums">{{species.defense}}</view>
+                </view>
+                <view class="rounded-sm bg-light-surface-container-low py-gutter-xs px-gutter-sm flex flex-col">
+                  <view class="font-label text-label-sm text-light-on-surface-variant">飞行速度</view>
+                  <view class="font-label text-label-md text-light-on-surface tabular-nums">{{species.speed}}</view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 科普资料与捕获档案切换 -->
+        <view class="w-full flex flex-col gap-gutter-md">
+          <view class="grid grid-cols-2 p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant gap-gutter-xs">
+            <button class="tab-btn min-h-38 py-gutter-xs px-gutter-md rounded-sm font-headline text-label-lg whitespace-nowrap {{activeTab === 'science' ? 'tab-active' : 'text-light-on-surface-variant'}}" data-tab="science" bindtap="switchTab">科普资料</button>
+            <button class="tab-btn min-h-38 py-gutter-xs px-gutter-md rounded-sm font-headline text-label-lg whitespace-nowrap {{activeTab === 'capture' ? 'tab-active' : 'text-light-on-surface-variant'}}" data-tab="capture" bindtap="switchTab">拍摄档案</button>
+          </view>
+
+          <block wx:if="{{activeTab === 'science'}}">
+            <view class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+              <view class="flex flex-col gap-gutter-xs">
+                <view class="font-headline text-title-sm text-light-on-surface">形态与生态习性</view>
+                <view class="font-body text-body-md text-light-on-surface-variant">{{species.habitatDescription}}</view>
+              </view>
+              <view class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <view class="flex flex-col gap-gutter-xs">
+                  <view class="font-label text-label-sm text-light-on-surface-variant">自然天敌（弱点）</view>
+                  <view class="font-body text-body-sm text-light-on-surface">{{species.predators}}</view>
+                </view>
+                <view class="flex flex-col gap-gutter-xs">
+                  <view class="font-label text-label-sm text-light-on-surface-variant">活跃季节</view>
+                  <view class="font-body text-body-sm text-light-on-surface">{{species.season}}</view>
+                </view>
+              </view>
+            </view>
+          </block>
+
+          <block wx:else>
+            <view class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <view class="flex items-center justify-between gap-gutter-sm">
+                <view class="font-label text-label-sm text-light-on-surface-variant">发现地点</view>
+                <view class="font-body text-body-sm text-light-on-surface">{{species.location}}</view>
+              </view>
+              <view class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <view class="font-label text-label-sm text-light-on-surface-variant">拍摄日期</view>
+                <view class="font-label text-label-sm text-light-on-surface tabular-nums">{{species.captureTime}}</view>
+              </view>
+              <view class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <view class="font-label text-label-sm text-light-on-surface-variant">AI 识别置信度</view>
+                <view class="font-label text-label-sm text-light-primary tabular-nums">{{species.confidence}}</view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 底部固定操作栏 -->
+    <view class="fixed bottom-0 left-half z-30 glass-bar border-t border-light-outline-variant px-page-margin pt-gutter-md pb-safe flex items-center gap-gutter-md footer-bar">
+      <button class="flex-1 min-h-44 flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary" bindtap="savePoster">
+        <view class="font-headline text-label-lg whitespace-nowrap">保存卡牌海报</view>
+      </button>
+      <button class="min-h-44 flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary" bindtap="onRetake">
+        <ms-icon name="photo_camera" size="{{18}}" />
+        <view class="font-headline text-label-lg whitespace-nowrap">再拍一张</view>
+      </button>
+    </view>
+
+    <!-- 离屏海报画布 -->
+    <canvas type="2d" id="posterCanvas" class="poster-canvas" />
+
+    <toast message="{{toastMsg}}" />
+  </view>
+</view>

@@ -1,0 +1,140 @@
+<view class="page-root">
+  <view class="page-shell bg-dark-surface text-dark-on-surface">
+    <!-- 顶部取景控制栏 -->
+    <view class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm bg-dark-surface border-b border-dark-outline-variant" style="padding-top: {{statusBarHeight + 12}}px;">
+      <button class="cam-btn flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface shrink-0" bindtap="onBack">
+        <ms-icon name="arrow_back" size="{{20}}" />
+      </button>
+
+      <view class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant flex items-center gap-gutter-xs min-w-0">
+        <ms-icon name="center_focus_strong" size="{{16}}" class="text-dark-primary" />
+        <view class="font-headline text-label-md text-dark-on-surface whitespace-nowrap truncate">AI 昆虫取景识别</view>
+      </view>
+
+      <button class="cam-btn flex items-center justify-center w-10 h-10 rounded-full shrink-0 {{flashOn ? 'bg-dark-secondary-container border border-dark-secondary text-dark-on-secondary-container' : 'bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface'}}" bindtap="toggleFlash">
+        <ms-icon name="{{flashOn ? 'flash_on' : 'flash_off'}}" size="{{20}}" />
+      </button>
+    </view>
+
+    <!-- 中央微距取景视窗 -->
+    <view class="flex-1 px-page-margin py-gutter-md flex flex-col justify-center gap-gutter-md">
+      <view class="relative w-full h-105 rounded-md overflow-hidden border border-dark-outline-variant bg-dark-surface-container">
+        <camera
+          wx:if="{{!cameraError}}"
+          class="w-full h-full camera-view {{zoomClass}}"
+          device-position="back"
+          flash="{{flashOn ? 'on' : 'off'}}"
+          zoom="{{zoomValue}}"
+          binderror="onCameraError"
+        />
+        <insect-image
+          wx:else
+          src="{{targetSpecies.imageUrl}}"
+          order="{{targetSpecies.order}}"
+          fallbackTitle="{{targetSpecies.name}}"
+          class="w-full h-full {{zoomClass}}"
+        />
+
+        <!-- 补光灯柔光叠层 -->
+        <view wx:if="{{flashOn}}" class="absolute inset-0 flash-overlay" style="pointer-events:none;" />
+
+        <!-- 快门闪白 -->
+        <view wx:if="{{shutterFlash}}" class="absolute inset-0 bg-white-85" style="pointer-events:none;" />
+
+        <!-- 九宫格构图网格 -->
+        <view wx:if="{{gridOn}}" class="absolute inset-0 grid grid-cols-3 grid-rows-3" style="pointer-events:none;">
+          <view class="grid-cell border-r border-b border-white-20" />
+          <view class="grid-cell border-r border-b border-white-20" />
+          <view class="grid-cell border-b border-white-20" />
+          <view class="grid-cell border-r border-b border-white-20" />
+          <view class="grid-cell border-r border-b border-white-20" />
+          <view class="grid-cell border-b border-white-20" />
+          <view class="grid-cell border-r border-white-20" />
+          <view class="grid-cell border-r border-white-20" />
+          <view class="grid-cell" />
+        </view>
+
+        <!-- 顶部微距状态条 -->
+        <view class="absolute top-gutter-md inset-x-gutter-md flex items-center justify-between gap-gutter-sm" style="top:12px;">
+          <view class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-90 text-dark-on-surface border border-dark-outline-variant flex items-center gap-gutter-xs">
+            <ms-icon name="macro_off" size="{{14}}" class="text-dark-primary" />
+            <view class="font-label text-label-sm tabular-nums whitespace-nowrap">{{zoomLabel}}</view>
+          </view>
+
+          <button class="cam-btn px-gutter-sm py-gutter-xs rounded-full border flex items-center gap-gutter-xs {{gridOn ? 'bg-dark-surface-container-90 text-dark-on-surface border-dark-primary' : 'bg-dark-surface-container-70 text-dark-on-surface-variant border-dark-outline-variant'}}" bindtap="toggleGrid">
+            <ms-icon name="grid_on" size="{{14}}" class="{{gridOn ? 'text-dark-primary' : ''}}" />
+            <view class="font-label text-label-sm whitespace-nowrap">网格</view>
+          </button>
+        </view>
+
+        <!-- 中央对焦框 -->
+        <view class="absolute inset-0 flex items-center justify-center" style="pointer-events:none;">
+          <view class="relative w-56 h-56">
+            <view class="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-dark-secondary rounded-tl-sm" />
+            <view class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-dark-secondary rounded-tr-sm" />
+            <view class="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-dark-secondary rounded-bl-sm" />
+            <view class="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-dark-secondary rounded-br-sm" />
+          </view>
+        </view>
+
+        <!-- 底部对焦提示与变焦倍率 -->
+        <view class="absolute bottom-gutter-md inset-x-gutter-md flex flex-col items-center gap-gutter-sm" style="bottom:12px;">
+          <view class="flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-dark-surface-container-90 border border-dark-outline-variant">
+            <button
+              wx:for="{{zoomLevels}}"
+              wx:key="id"
+              class="cam-btn px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm tabular-nums whitespace-nowrap {{zoom === item.id ? 'bg-dark-primary text-dark-on-primary' : 'text-dark-on-surface-variant'}}"
+              data-id="{{item.id}}"
+              bindtap="setZoom"
+            >{{item.id === '2x' ? '2x 微距' : item.id}}</button>
+          </view>
+
+          <view class="w-full px-gutter-md py-gutter-xs rounded bg-dark-surface-container-90 border border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+            <view class="font-body text-body-sm text-dark-on-surface truncate">{{modeHint}}</view>
+            <view class="font-label text-label-sm text-dark-primary shrink-0 whitespace-nowrap">清晰度优</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 拍摄模式选择 -->
+      <view class="flex items-center justify-center gap-gutter-sm">
+        <button
+          wx:for="{{modes}}"
+          wx:key="id"
+          class="cam-btn px-gutter-md py-gutter-xs rounded-full font-headline text-label-md whitespace-nowrap {{mode === item.id ? 'bg-dark-primary text-dark-on-primary' : 'bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant'}}"
+          data-id="{{item.id}}"
+          bindtap="setMode"
+        >{{item.label}}</button>
+      </view>
+
+      <!-- 折叠式拍摄技巧提示 -->
+      <view wx:if="{{tipsOpen}}" class="rounded bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <view class="font-body text-body-sm text-dark-on-surface-variant flex-1">尽量从斜上方 45° 拍摄昆虫背部与触角，AI 物种定名准确率可达 98% 以上。</view>
+        <button class="cam-btn text-dark-on-surface-variant shrink-0" bindtap="closeTips">
+          <ms-icon name="close" size="{{18}}" />
+        </button>
+      </view>
+    </view>
+
+    <!-- 底部快门与相册操作区 -->
+    <view class="px-gutter-xl pt-gutter-lg pb-safe bg-dark-surface-container-low border-t border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+      <button class="cam-btn flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant" bindtap="openAlbum">
+        <view class="w-11 h-11 rounded bg-dark-surface-container border border-dark-outline-variant flex items-center justify-center">
+          <ms-icon name="photo_library" size="{{22}}" />
+        </view>
+        <view class="font-headline text-label-sm whitespace-nowrap">相册导入</view>
+      </button>
+
+      <button class="cam-btn w-16 h-16 rounded-full bg-dark-secondary text-dark-on-secondary border-4 border-dark-surface-container-high flex items-center justify-center shrink-0" bindtap="handleShutter">
+        <ms-icon name="photo_camera" size="{{28}}" />
+      </button>
+
+      <button class="cam-btn flex flex-col items-center gap-gutter-xs {{tipsOpen ? 'text-dark-secondary' : 'text-dark-on-surface-variant'}}" bindtap="toggleTips">
+        <view class="w-11 h-11 rounded border flex items-center justify-center {{tipsOpen ? 'bg-dark-secondary-container border-dark-secondary text-dark-on-secondary-container' : 'bg-dark-surface-container border-dark-outline-variant'}}">
+          <ms-icon name="lightbulb" size="{{22}}" />
+        </view>
+        <view class="font-headline text-label-sm whitespace-nowrap">拍摄技巧</view>
+      </button>
+    </view>
+  </view>
+</view>

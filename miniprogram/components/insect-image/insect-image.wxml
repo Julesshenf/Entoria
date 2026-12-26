@@ -1,0 +1,13 @@
+<view class="w-full h-full overflow-hidden {{failed || !src ? 'fallback-wrap img-fallback-' + orderKey : ''}}">
+  <image
+    wx:if="{{!failed && src}}"
+    src="{{src}}"
+    mode="aspectFill"
+    class="w-full h-full object-cover"
+    binderror="onError"
+  />
+  <view wx:else class="w-full h-full flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm text-center">
+    <view class="fallback-glyph font-headline text-headline-md text-light-primary">{{orderChar}}</view>
+    <view class="font-headline text-label-sm text-light-on-surface-variant truncate" style="max-width:100%;">{{fallbackTitle}}</view>
+  </view>
+</view>

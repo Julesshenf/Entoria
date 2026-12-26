@@ -1,0 +1,21 @@
+/* camera 页局部样式 */
+.cam-btn {
+  background: transparent;
+  line-height: normal;
+}
+.cam-btn::after {
+  border: none;
+}
+.camera-view {
+  display: block;
+}
+.grid-cell {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.w-6 {
+  width: 24px;
+  height: 24px;
+}
+.h-105 {
+  height: 420px;
+}

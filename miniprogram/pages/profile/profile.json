@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "disableScroll": true,
+  "usingComponents": {
+    "ms-icon": "../../components/icon/icon",
+    "bottom-nav": "../../components/bottom-nav/bottom-nav",
+    "toast": "../../components/toast/toast"
+  }
+}

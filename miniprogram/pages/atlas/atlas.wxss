@@ -1,0 +1,39 @@
+/* atlas 页局部样式 */
+.region-btn,
+.tab-btn,
+.filter-chip,
+.clear-btn {
+  background: transparent;
+  line-height: normal;
+}
+.region-btn::after,
+.tab-btn::after,
+.filter-chip::after,
+.clear-btn::after {
+  border: none;
+}
+.search-input {
+  min-height: 21px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.filter-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+.tab-active {
+  background: #ffffff;
+  color: #005a31;
+  border: 1px solid #bec9be;
+}
+.chip-active {
+  background: #005a31;
+  color: #ffffff;
+}
+.chip-idle {
+  background: #ffffff;
+  border: 1px solid #bec9be;
+  color: #3f4941;
+}

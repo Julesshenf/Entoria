@@ -1,0 +1,168 @@
+<view class="page-root">
+  <view class="page-shell bg-light-surface text-light-on-surface">
+    <!-- 顶部上下文导航 -->
+    <view class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm" style="padding-top: {{statusBarHeight + 12}}px;">
+      <button class="icon-btn flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface shrink-0" bindtap="onBack">
+        <ms-icon name="arrow_back" size="{{20}}" />
+      </button>
+
+      <view class="text-center min-w-0">
+        <view class="font-headline text-title-md text-light-on-surface truncate">卡牌铸造中</view>
+        <view class="font-label text-label-sm text-light-on-surface-variant truncate">AI 识别与 TCG 封装</view>
+      </view>
+
+      <button class="icon-btn flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0" bindtap="replay">
+        <ms-icon name="replay" size="{{20}}" />
+      </button>
+    </view>
+
+    <scroll-view scroll-y class="page-scroll pb-24">
+      <view class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- 主预览区 -->
+        <view class="flex flex-col gap-gutter-md">
+          <view class="flex items-center justify-between gap-gutter-sm">
+            <view class="flex items-center gap-gutter-xs min-w-0">
+              <view class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums whitespace-nowrap shrink-0">{{stage.badge}}</view>
+              <view class="font-headline text-title-md text-light-on-surface truncate">{{stage.title}}</view>
+            </view>
+            <view class="font-label text-label-md text-light-primary tabular-nums shrink-0">{{stage.percent}}</view>
+          </view>
+
+          <!-- 总体进度条 -->
+          <view class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+            <view class="h-full rounded-full bg-light-primary transition-all duration-300" style="width: {{stage.progressWidth}};" />
+          </view>
+
+          <!-- 实时过渡主画布 -->
+          <view class="animate-card-reveal rounded-md p-gutter-md flex flex-col gap-gutter-md {{stage.cardClass}}">
+            <view class="flex items-center justify-between gap-gutter-sm">
+              <view class="min-w-0">
+                <view class="font-headline text-headline-md text-light-on-surface truncate">{{stage.name}}</view>
+                <view class="font-label text-label-sm text-light-on-surface-variant truncate">{{stage.latin}}</view>
+              </view>
+              <view class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm tabular-nums whitespace-nowrap shrink-0 {{step >= 3 ? 'bg-light-surface-container-lowest text-light-secondary border border-light-secondary' : 'bg-light-surface-variant text-light-on-surface-variant'}}">
+                {{stage.hp}}
+              </view>
+            </view>
+
+            <!-- 标本主视窗 + 扫描线叠层 -->
+            <view class="relative w-full h-52 rounded-sm bg-light-surface-container overflow-hidden border border-light-outline-variant">
+              <insect-image src="{{displayImage}}" order="{{species.order}}" fallbackTitle="{{species.name}}" />
+
+              <view wx:if="{{stage.showScan}}" class="absolute inset-x-0 top-0 h-10 bg-light-primary-40 border-y border-light-on-primary-container-60 animate-scan-beam" style="pointer-events:none;" />
+
+              <view class="absolute bottom-gutter-sm inset-x-gutter-sm rounded-sm bg-light-inverse-surface-95 text-light-inverse-on-surface px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-xs" style="bottom:8px;left:8px;right:8px;">
+                <view class="font-label text-label-sm truncate">{{stage.status}}</view>
+                <ms-icon name="center_focus_strong" size="{{16}}" />
+              </view>
+            </view>
+
+            <!-- 底部动态属性摘要 -->
+            <view class="grid grid-cols-3 gap-gutter-sm text-center">
+              <view class="rounded-sm bg-light-surface-container-low py-gutter-xs px-gutter-sm flex flex-col">
+                <view class="font-label text-label-sm text-light-on-surface-variant">目别判定</view>
+                <view class="font-label text-label-md text-light-on-surface truncate">{{stage.order}}</view>
+              </view>
+              <view class="rounded-sm bg-light-surface-container-low py-gutter-xs px-gutter-sm flex flex-col">
+                <view class="font-label text-label-sm text-light-on-surface-variant">稀有度</view>
+                <view class="font-label text-label-md text-light-on-surface">{{stage.rarity}}</view>
+              </view>
+              <view class="rounded-sm bg-light-surface-container-low py-gutter-xs px-gutter-sm flex flex-col">
+                <view class="font-label text-label-sm text-light-on-surface-variant">综合战力</view>
+                <view class="font-label text-label-md text-light-on-surface tabular-nums">{{stage.power}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 4 个分解加载小图 -->
+        <view class="flex flex-col gap-gutter-sm">
+          <view class="flex items-center justify-between gap-gutter-sm">
+            <view class="font-headline text-title-md text-light-on-surface">加载分解小图（点击预览）</view>
+            <view class="font-label text-label-sm text-light-on-surface-variant">4 步成卡</view>
+          </view>
+
+          <view class="grid grid-cols-2 gap-gutter-md">
+            <!-- 小图 1：轮廓扫描 -->
+            <button class="h-full text-left rounded bg-light-surface-container-lowest p-gutter-sm flex flex-col justify-between gap-gutter-sm {{step === 1 ? 'border-2 border-light-primary' : 'border border-light-outline-variant'}}" data-step="1" bindtap="setStep">
+              <view class="flex flex-col gap-gutter-xs w-full">
+                <view class="flex items-center justify-between gap-gutter-xs">
+                  <view class="font-label text-label-sm tabular-nums {{step === 1 ? 'text-light-primary' : 'text-light-on-surface-variant'}}">01 · 轮廓扫描</view>
+                  <ms-icon name="qr_code_scanner" size="{{16}}" class="text-light-primary" />
+                </view>
+                <view class="relative w-full h-20 rounded-sm bg-light-surface-container overflow-hidden border border-light-outline-variant">
+                  <insect-image src="{{displayImage}}" order="{{species.order}}" fallbackTitle="{{species.name}}" />
+                  <view class="absolute inset-x-0 top-half h-1 bg-light-primary" />
+                </view>
+              </view>
+              <view class="font-body text-body-sm text-light-on-surface-variant">锁定虫体边缘与头角特征</view>
+            </button>
+
+            <!-- 小图 2：物种定名 -->
+            <button class="h-full text-left rounded bg-light-surface-container-lowest p-gutter-sm flex flex-col justify-between gap-gutter-sm {{step === 2 ? 'border-2 border-light-primary' : 'border border-light-outline-variant'}}" data-step="2" bindtap="setStep">
+              <view class="flex flex-col gap-gutter-xs w-full">
+                <view class="flex items-center justify-between gap-gutter-xs">
+                  <view class="font-label text-label-sm tabular-nums {{step === 2 ? 'text-light-primary' : 'text-light-on-surface-variant'}}">02 · 物种定名</view>
+                  <ms-icon name="biotech" size="{{16}}" class="text-light-primary" />
+                </view>
+                <view class="w-full h-20 rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-xs flex flex-col justify-center gap-gutter-xs">
+                  <view class="px-gutter-xs py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm self-start">{{species.orderLabel}}</view>
+                  <view class="font-headline text-title-sm text-light-on-surface truncate">{{species.name}}</view>
+                </view>
+              </view>
+              <view class="font-body text-body-sm text-light-on-surface-variant">匹配拉丁学名与栖息地</view>
+            </button>
+
+            <!-- 小图 3：战力评定 -->
+            <button class="h-full text-left rounded bg-light-surface-container-lowest p-gutter-sm flex flex-col justify-between gap-gutter-sm {{step === 3 ? 'border-2 border-light-primary' : 'border border-light-outline-variant'}}" data-step="3" bindtap="setStep">
+              <view class="flex flex-col gap-gutter-xs w-full">
+                <view class="flex items-center justify-between gap-gutter-xs">
+                  <view class="font-label text-label-sm tabular-nums {{step === 3 ? 'text-light-primary' : 'text-light-on-surface-variant'}}">03 · 战力评定</view>
+                  <ms-icon name="bolt" size="{{16}}" class="text-light-secondary" />
+                </view>
+                <view class="w-full h-20 rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-xs flex flex-col justify-center gap-gutter-xs">
+                  <view class="font-display text-headline-md text-light-secondary tabular-nums">HP {{species.hp}}</view>
+                  <view class="font-label text-label-sm text-light-primary tabular-nums">攻{{species.attack}} · 防{{species.defense}}</view>
+                </view>
+              </view>
+              <view class="font-body text-body-sm text-light-on-surface-variant">生成招式与稀有度评级</view>
+            </button>
+
+            <!-- 小图 4：烫金成卡 -->
+            <button class="h-full text-left rounded bg-light-surface-container-lowest p-gutter-sm flex flex-col justify-between gap-gutter-sm {{step === 4 ? 'border-2 border-light-primary' : 'border border-light-outline-variant'}}" data-step="4" bindtap="setStep">
+              <view class="flex flex-col gap-gutter-xs w-full">
+                <view class="flex items-center justify-between gap-gutter-xs">
+                  <view class="font-label text-label-sm tabular-nums text-light-secondary">04 · 烫金成卡</view>
+                  <ms-icon name="auto_awesome" size="{{16}}" filled class="text-light-secondary" />
+                </view>
+                <view class="w-full h-20 rounded-sm bg-light-secondary-container border border-light-secondary p-gutter-xs flex items-center gap-gutter-xs overflow-hidden">
+                  <view class="w-12 h-14 rounded-sm overflow-hidden border border-light-outline-variant shrink-0">
+                    <insect-image src="{{displayImage}}" order="{{species.order}}" fallbackTitle="{{species.name}}" />
+                  </view>
+                  <view class="flex flex-col min-w-0">
+                    <view class="font-label text-label-sm text-light-on-secondary-container">{{species.rarity}}</view>
+                    <view class="font-headline text-title-sm text-light-on-secondary-container truncate">{{species.name}}</view>
+                  </view>
+                </view>
+              </view>
+              <view class="font-body text-body-sm text-light-on-surface-variant">封装卡框并存入图鉴</view>
+            </button>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 底部操作栏 -->
+    <view class="fixed bottom-0 left-half z-30 glass-bar border-t border-light-outline-variant px-page-margin pt-gutter-md pb-safe flex items-center gap-gutter-md footer-bar">
+      <button class="flex-1 min-h-44 flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary" bindtap="onComplete">
+        <view class="font-headline text-label-lg whitespace-nowrap">查看生成卡牌</view>
+      </button>
+      <button class="min-h-44 flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary" bindtap="nextStep">
+        <ms-icon name="play_arrow" size="{{18}}" />
+        <view class="font-headline text-label-lg whitespace-nowrap">下一帧</view>
+      </button>
+    </view>
+
+    <toast message="{{toastMsg}}" />
+  </view>
+</view>

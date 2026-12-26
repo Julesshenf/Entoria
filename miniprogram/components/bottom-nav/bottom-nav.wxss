@@ -1,0 +1,5 @@
+.bottom-nav {
+  width: 100%;
+  max-width: 420px;
+  transform: translateX(-50%);
+}

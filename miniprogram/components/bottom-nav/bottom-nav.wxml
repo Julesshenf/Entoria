@@ -1,0 +1,12 @@
+<view class="bottom-nav fixed bottom-0 left-half z-30 glass-bar border-t border-light-outline-variant px-gutter-md pt-gutter-sm pb-safe grid grid-cols-4 items-center">
+  <view
+    wx:for="{{items}}"
+    wx:key="id"
+    class="nav-item min-h-44 flex flex-col items-center justify-center gap-gutter-xs {{item.colorClass}}"
+    data-id="{{item.id}}"
+    bindtap="onTap"
+  >
+    <ms-icon name="{{item.icon}}" size="{{22}}" filled="{{item.active || item.isCamera}}" />
+    <view class="font-headline text-label-sm whitespace-nowrap">{{item.label}}</view>
+  </view>
+</view>
