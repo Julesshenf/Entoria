@@ -1,6 +1,5 @@
 {
   "pages": [
-    "pages/home/home",
     "pages/atlas/atlas",
     "pages/profile/profile",
     "pages/detail/detail",

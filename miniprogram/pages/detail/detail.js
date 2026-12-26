@@ -68,7 +68,7 @@ Page({
     const s = this.data.species;
     return {
       title: `我在「虫鸣图鉴」收集到了 ${s.rarity} 卡牌【${s.name}】`,
-      path: '/pages/home/home',
+      path: '/pages/atlas/atlas',
     };
   },
 

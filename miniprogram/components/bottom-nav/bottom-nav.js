@@ -1,6 +1,6 @@
 Component({
   properties: {
-    current: { type: String, value: 'home' },
+    current: { type: String, value: 'atlas' },
   },
   data: {
     items: [],
@@ -20,9 +20,8 @@ Component({
       const current = this.data.current;
       const base = [
         { id: 'atlas', label: '图鉴', icon: 'menu_book', isCamera: false },
-        { id: 'home', label: '主页', icon: 'home', isCamera: false },
         { id: 'camera', label: '拍照', icon: 'photo_camera', isCamera: true },
-        { id: 'profile', label: '成就', icon: 'military_tech', isCamera: false },
+        { id: 'profile', label: '我的', icon: 'military_tech', isCamera: false },
       ];
       const items = base.map((item) => {
         const active = current === item.id;

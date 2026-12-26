@@ -47,7 +47,7 @@ Page({
   },
 
   onBack() {
-    goBack('home');
+    goBack('atlas');
   },
 
   onCameraError() {

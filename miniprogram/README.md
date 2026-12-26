@@ -23,10 +23,9 @@ miniprogram/
 │   ├── icon/                      # 图标（全局加载 Material Symbols 字体）
 │   ├── insect-image/              # 图片 + 加载失败时的目别渐变占位
 │   ├── toast/                     # 全局提示
-│   └── bottom-nav/                # 底部导航（图鉴/主页/拍照/成就）
+│   └── bottom-nav/                # 底部导航（图鉴/拍照/我的）
 └── pages/
-    ├── home/                      # 主页（对应 HomeScreen）
-    ├── atlas/                     # 图鉴（搜索、筛选、已收集/未解锁）
+    ├── atlas/                     # 图鉴（入口页：搜索、筛选、已收集/未解锁）
     ├── profile/                   # 成就（勋章、足迹、设置弹窗）
     ├── detail/                    # 卡牌详情（canvas 生成海报并保存相册）
     ├── globe/                     # 地区 3D 地球（canvas 2d，可拖动）
@@ -45,7 +44,7 @@ miniprogram/
 | 网页 `navigator.share` / 剪贴板 | 右上角胶囊菜单分享 + `button open-type="share"` |
 | canvas 海报下载 | canvas 2d 绘制 → `canvasToTempFilePath` → `saveImageToPhotosAlbum` |
 | Pointer 事件拖动地球 | canvas `bindtouchstart/move/end` |
-| 屏幕内导航栈 | 主页/图鉴/成就用 `reLaunch`，详情/地球/相机/铸造用 `navigateTo`，返回用 `navigateBack` |
+| 屏幕内导航栈 | 图鉴/我的用 `reLaunch`（图鉴为入口页），详情/地球/相机/铸造用 `navigateTo`，返回用 `navigateBack` |
 
 ## 注意事项
 
